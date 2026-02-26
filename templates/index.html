@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boston Sports Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+
+        header {
+            background-color: #0d0d0d;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 3px solid #BD3039;
+        }
+
+        header h1 {
+            font-size: 28px;
+            color: #ffffff;
+        }
+
+        header span {
+            font-size: 14px;
+            color: #BD3039;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .teams {
+            display: flex;
+            gap: 20px;
+            padding: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            background-color: #2a2a2a;
+            border-radius: 12px;
+            padding: 24px;
+            width: 260px;
+            text-align: center;
+            border-top: 4px solid #BD3039;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .card .score {
+            font-size: 16px;
+            color: #cccccc;
+            line-height: 1.6;
+        }
+
+        .card .status {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #BD3039;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #555;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <span>Boston</span>
+        <h1>Sports Dashboard</h1>
+    </div>
+</header>
+
+<div class="teams">
+    {% for team in teams %}
+    <div class="card">
+        <h2>{{ team.name }}</h2>
+        <div class="score">{{ team.game }}</div>
+        <div class="status">{{ team.status }}</div>
+    </div>
+    {% endfor %}
+</div>
+
+<footer>
+    Data provided by ESPN • Updates live
+</footer>
+
+</body>
+</html>

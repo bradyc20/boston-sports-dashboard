@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, render_template
 import requests
 
 app = Flask(__name__)
@@ -22,29 +22,19 @@ def get_team_game(url, team_name):
         status = event["status"]["type"]["description"]
 
         if team_name in home or team_name in away:
-            return f"{away} {away_score} @ {home} {home_score} — {status}"
+            return {"game": f"{away} {away_score} @ {home} {home_score}", "status": status}
 
-    return f"No {team_name} games today."
+    return {"game": "No game today", "status": ""}
 
 @app.route("/")
 def home():
-    return "Boston Sports Dashboard is running!"
-
-@app.route("/celtics")
-def celtics():
-    return get_team_game(ESPN_NBA_URL, "Celtics")
-
-@app.route("/bruins")
-def bruins():
-    return get_team_game(ESPN_NHL_URL, "Bruins")
-
-@app.route("/redsox")
-def redsox():
-    return get_team_game(ESPN_MLB_URL, "Red Sox")
-
-@app.route("/patriots")
-def patriots():
-    return get_team_game(ESPN_NFL_URL, "Patriots")
+    teams = [
+        {"name": "Boston Celtics", **get_team_game(ESPN_NBA_URL, "Celtics")},
+        {"name": "Boston Bruins", **get_team_game(ESPN_NHL_URL, "Bruins")},
+        {"name": "Boston Red Sox", **get_team_game(ESPN_MLB_URL, "Red Sox")},
+        {"name": "New England Patriots", **get_team_game(ESPN_NFL_URL, "Patriots")},
+    ]
+    return render_template("index.html", teams=teams)
 
 if __name__ == "__main__":
     app.run(debug=True)
